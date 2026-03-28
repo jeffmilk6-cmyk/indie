@@ -1,0 +1,587 @@
+; ============================================================
+; CYCLONE-RESISTANT RAISED HOUSE - AutoCAD Script
+; Based on Australian Cyclone Region Design
+; Dimensions: 8200mm x 8200mm main house + 2400mm verandah
+; Wall Height: 3100mm | Pier Height: 2000mm
+; Hip Roof Pitch: 27.5 degrees (25-30 range)
+; All dimensions in millimeters
+; ============================================================
+
+; --- SETUP ---
+_UNITS 2 4 1 4 0 N
+_LIMITS 0,0 25000,20000
+_ZOOM _E
+
+; ============================================================
+; CREATE LAYERS
+; ============================================================
+_-LAYER _N "PIERS" _C 8 "PIERS" _LW 0.50 "PIERS" _S "PIERS"
+_-LAYER _N "FLOOR-PLATFORM" _C 4 "FLOOR-PLATFORM" _LW 0.35 "FLOOR-PLATFORM"
+_-LAYER _N "WALLS" _C 7 "WALLS" _LW 0.50 "WALLS"
+_-LAYER _N "ROOF" _C 1 "ROOF" _LW 0.70 "ROOF"
+_-LAYER _N "WINDOWS" _C 5 "WINDOWS" _LW 0.25 "WINDOWS"
+_-LAYER _N "VERANDAH" _C 3 "VERANDAH" _LW 0.35 "VERANDAH"
+_-LAYER _N "SOLAR-PANELS" _C 2 "SOLAR-PANELS" _LW 0.25 "SOLAR-PANELS"
+_-LAYER _N "ANNOTATIONS" _C 6 "ANNOTATIONS" _LW 0.18 "ANNOTATIONS"
+_-LAYER _N "DIMENSIONS" _C 3 "DIMENSIONS" _LW 0.18 "DIMENSIONS"
+_-LAYER _N "TIEDOWNS" _C 1 "TIEDOWNS" _LW 0.35 "TIEDOWNS"
+_-LAYER _N "FLOORPLAN" _C 4 "FLOORPLAN" _LW 0.35 "FLOORPLAN"
+_-LAYER _N "FP-WALLS" _C 7 "FP-WALLS" _LW 0.50 "FP-WALLS"
+_-LAYER _N "FP-VERANDAH" _C 3 "FP-VERANDAH" _LW 0.25 "FP-VERANDAH"
+_-LAYER _N "HATCHING" _C 8 "HATCHING" _LW 0.09 "HATCHING"
+_-LAYER _S "PIERS"
+
+; ============================================================
+; FRONT ELEVATION VIEW
+; Origin at bottom-left corner of structure
+; ============================================================
+
+; --- GROUND LINE ---
+_-LAYER _S "ANNOTATIONS"
+_LINE -500,0 14000,0
+
+; ============================================================
+; REINFORCED CONCRETE PIERS (Cyclone-rated)
+; 6 piers across the front, 400mm x 400mm
+; ============================================================
+_-LAYER _S "PIERS"
+
+; Pier 1 - Far left (verandah)
+_RECTANG 200,-200 600,2000
+
+; Pier 2 - Left wall line
+_RECTANG 2200,-200 2600,2000
+
+; Pier 3 - Left-center
+_RECTANG 4800,-200 5200,2000
+
+; Pier 4 - Center
+_RECTANG 6600,-200 7000,2000
+
+; Pier 5 - Right-center
+_RECTANG 9000,-200 9400,2000
+
+; Pier 6 - Far right
+_RECTANG 10400,-200 10800,2000
+
+; ============================================================
+; CYCLONE TIE-DOWN BOLTS (shown on piers)
+; ============================================================
+_-LAYER _S "TIEDOWNS"
+
+; Tie-down bolt indicators on each pier (small crosses)
+; Pier 1
+_LINE 350,1900 450,2100
+_LINE 350,2100 450,1900
+
+; Pier 2
+_LINE 2350,1900 2450,2100
+_LINE 2350,2100 2450,1900
+
+; Pier 3
+_LINE 4950,1900 5050,2100
+_LINE 4950,2100 5050,1900
+
+; Pier 4
+_LINE 6750,1900 6850,2100
+_LINE 6750,2100 6850,1900
+
+; Pier 5
+_LINE 9150,1900 9250,2100
+_LINE 9150,2100 9250,1900
+
+; Pier 6
+_LINE 10550,1900 10650,2100
+_LINE 10550,2100 10650,1900
+
+; ============================================================
+; FLOOR PLATFORM / BEARER & JOIST SYSTEM
+; ============================================================
+_-LAYER _S "FLOOR-PLATFORM"
+
+; Main floor platform beam
+_RECTANG 0,1900 11000,2100
+
+; Sub-floor framing line
+_LINE 0,2000 11000,2000
+
+; ============================================================
+; VERANDAH STRUCTURE (Left side - 2400mm deep)
+; ============================================================
+_-LAYER _S "VERANDAH"
+
+; Verandah floor
+_LINE 0,2000 2400,2000
+
+; Verandah posts (left)
+_RECTANG 150,2000 300,5100
+
+; Verandah railing (horizontal rails)
+_LINE 150,2400 2400,2400
+_LINE 150,2900 2400,2900
+
+; Verandah railing verticals
+_LINE 600,2000 600,2900
+_LINE 1050,2000 1050,2900
+_LINE 1500,2000 1500,2900
+_LINE 1950,2000 1950,2900
+
+; ============================================================
+; MAIN WALLS - Fibre Cement Weatherboard (3100mm high)
+; ============================================================
+_-LAYER _S "WALLS"
+
+; Left wall (at verandah junction)
+_LINE 2400,2000 2400,5100
+
+; Right wall
+_LINE 10600,2000 10600,5100
+
+; Top of wall line
+_LINE 2400,5100 10600,5100
+
+; Weatherboard cladding lines (horizontal)
+_LINE 2400,2300 10600,2300
+_LINE 2400,2600 10600,2600
+_LINE 2400,2900 10600,2900
+_LINE 2400,3200 10600,3200
+_LINE 2400,3500 10600,3500
+_LINE 2400,3800 10600,3800
+_LINE 2400,4100 10600,4100
+_LINE 2400,4400 10600,4400
+_LINE 2400,4700 10600,4700
+_LINE 2400,5000 10600,5000
+
+; ============================================================
+; WINDOWS WITH CYCLONE SHUTTERS
+; Marine-grade aluminium frames
+; ============================================================
+_-LAYER _S "WINDOWS"
+
+; Window 1 - Left section (upper level)
+_RECTANG 3000,3300 4200,4800
+; Window glazing division
+_LINE 3600,3300 3600,4800
+; Shutter tracks (top & bottom)
+_LINE 2900,3250 4300,3250
+_LINE 2900,4850 4300,4850
+
+; Window 2 - Center-left
+_RECTANG 4800,3300 6000,4800
+_LINE 5400,3300 5400,4800
+_LINE 4700,3250 6100,3250
+_LINE 4700,4850 6100,4850
+
+; Window 3 - Center
+_RECTANG 6400,3300 7600,4800
+_LINE 7000,3300 7000,4800
+_LINE 6300,3250 7700,3250
+_LINE 6300,4850 7700,4850
+
+; Window 4 - Center-right
+_RECTANG 8000,3300 9200,4800
+_LINE 8600,3300 8600,4800
+_LINE 7900,3250 9300,3250
+_LINE 7900,4850 9300,4850
+
+; Window 5 - Right
+_RECTANG 9500,3300 10200,4800
+_LINE 9850,3300 9850,4800
+_LINE 9400,3250 10300,3250
+_LINE 9400,4850 10300,4850
+
+; Lower windows (under verandah level visible)
+; Small windows on pier level
+_RECTANG 3200,2200 4000,2800
+_RECTANG 5000,2200 5800,2800
+_RECTANG 7000,2200 7800,2800
+_RECTANG 9200,2200 10000,2800
+
+; ============================================================
+; HIP ROOF - COLORBOND (Cyclone-rated, screwed)
+; Pitch: 27.5 degrees (25-30 range)
+; ============================================================
+_-LAYER _S "ROOF"
+
+; Main roof outline - hip roof profile
+; Eave overhang: 600mm each side
+; Ridge height: tan(27.5) x half-span = 0.5206 x 5300 = ~2760mm
+; Roof peak at Y = 5100 + 2760 = 7860
+
+; Left eave
+_LINE -200,5100 -200,5300
+
+; Left roof slope (verandah side - lower pitch for covered area)
+_LINE -200,5300 5500,7860
+
+; Ridge line (flat top portion)
+; For hip roof, ridge is shorter than building
+_LINE 5500,7860 7500,7860
+
+; Right roof slope
+_LINE 7500,7860 11200,5300
+
+; Right eave
+_LINE 11200,5300 11200,5100
+
+; Eave soffit lines
+_LINE -200,5100 2400,5100
+_LINE 10600,5100 11200,5100
+
+; Fascia board
+_LINE -200,5300 -200,5100
+_LINE 11200,5300 11200,5100
+
+; Roof sheeting lines (COLORBOND ribs)
+_LINE 400,5300 5700,7600
+_LINE 1200,5300 5900,7400
+_LINE 2000,5300 6100,7200
+_LINE 2800,5300 6300,7000
+_LINE 3600,5300 6500,6800
+_LINE 4400,5300 6700,6600
+
+_LINE 7800,7600 10600,5300
+_LINE 8000,7400 10200,5500
+_LINE 8200,7200 10400,5300
+_LINE 8500,7000 10600,5500
+_LINE 8800,6800 10800,5300
+_LINE 9200,6600 11000,5300
+
+; ============================================================
+; SOLAR PANELS ON ROOF (Cyclone-secured)
+; ============================================================
+_-LAYER _S "SOLAR-PANELS"
+
+; Solar panel array on left roof slope
+_RECTANG 1200,5700 4200,7000
+; Panel grid divisions
+_LINE 1200,5900 4200,5900
+_LINE 1200,6100 4200,6100
+_LINE 1200,6300 4200,6300
+_LINE 1200,6500 4200,6500
+_LINE 1200,6700 4200,6700
+_LINE 1200,6900 4200,6900
+_LINE 1800,5700 1800,7000
+_LINE 2400,5700 2400,7000
+_LINE 3000,5700 3000,7000
+_LINE 3600,5700 3600,7000
+
+; Solar panel array on right roof slope
+_RECTANG 7800,5700 10600,7000
+_LINE 7800,5900 10600,5900
+_LINE 7800,6100 10600,6100
+_LINE 7800,6300 10600,6300
+_LINE 7800,6500 10600,6500
+_LINE 7800,6700 10600,6700
+_LINE 7800,6900 10600,6900
+_LINE 8400,5700 8400,7000
+_LINE 9000,5700 9000,7000
+_LINE 9600,5700 9600,7000
+_LINE 10200,5700 10200,7000
+
+; ============================================================
+; DIMENSION LINES
+; ============================================================
+_-LAYER _S "DIMENSIONS"
+
+; Overall width dimension
+_DIMLINEAR 0,-800 10600,-800 0,-800
+; Verandah width
+_DIMLINEAR 0,-400 2400,-400 0,-400
+; Main house width
+_DIMLINEAR 2400,-400 10600,-400 2400,-400
+
+; Height dimensions (left side)
+; Pier height
+_DIMLINEAR -1500,0 -1500,2000 -1500,0
+; Wall height
+_DIMLINEAR -1500,2000 -1500,5100 -1500,2000
+
+; ============================================================
+; ANNOTATIONS / NOTES
+; ============================================================
+_-LAYER _S "ANNOTATIONS"
+
+_-STYLE "NOTES" "Arial" 0 1 0 N N
+_TEXT _J _ML -1200,7500 150 0
+CYCLONE-RESISTANT HOUSE
+
+_TEXT _J _ML -1200,7200 120 0
+FRONT ELEVATION
+
+_TEXT _J _ML -1200,6800 100 0
+Scale: 1:100
+
+; Feature callouts
+_TEXT _J _ML 11500,7500 80 0
+1. CYCLONE-SECURED SOLAR PANELS
+
+_TEXT _J _ML 11500,7200 80 0
+2. HIP ROOF 25-30 deg PITCH
+
+_TEXT _J _ML 11500,6900 80 0
+3. COLORBOND ROOF (CYCLONE-RATED)
+
+_TEXT _J _ML 11500,6600 80 0
+4. FIBRE CEMENT WEATHERBOARD
+
+_TEXT _J _ML 11500,6300 80 0
+5. CYCLONE SHUTTERS - MARINE AL.
+
+_TEXT _J _ML 11500,6000 80 0
+6. CYCLONE TIE-DOWNS TO PIERS
+
+_TEXT _J _ML 11500,5700 80 0
+7. REINFORCED CONCRETE PIERS
+
+; Dimension labels
+_TEXT _J _MC 1200,-600 100 0
+2400
+
+_TEXT _J _MC 6500,-600 100 0
+8200
+
+_TEXT _J _MC -2000,1000 100 90
+2000
+
+_TEXT _J _MC -2000,3550 100 90
+3100
+
+; ============================================================
+; ============================================================
+; FLOOR PLAN VIEW (Offset to the right)
+; Origin at X=15000 for floor plan
+; ============================================================
+; ============================================================
+
+_-LAYER _S "ANNOTATIONS"
+
+_TEXT _J _ML 15000,14500 150 0
+FLOOR PLAN
+
+_TEXT _J _ML 15000,14200 100 0
+Scale: 1:100
+
+; ============================================================
+; OUTER VERANDAH BOUNDARY (2400mm all around)
+; Total: 13000mm x 13000mm
+; ============================================================
+_-LAYER _S "FP-VERANDAH"
+
+; Outer verandah edge
+_RECTANG 15000,1000 28000,14000
+
+; Verandah post locations (circles r=150)
+_CIRCLE 15300,1300 150
+_CIRCLE 15300,4500 150
+_CIRCLE 15300,7500 150
+_CIRCLE 15300,10500 150
+_CIRCLE 15300,13700 150
+
+_CIRCLE 27700,1300 150
+_CIRCLE 27700,4500 150
+_CIRCLE 27700,7500 150
+_CIRCLE 27700,10500 150
+_CIRCLE 27700,13700 150
+
+_CIRCLE 18500,1300 150
+_CIRCLE 21500,1300 150
+_CIRCLE 24500,1300 150
+
+_CIRCLE 18500,13700 150
+_CIRCLE 21500,13700 150
+_CIRCLE 24500,13700 150
+
+; ============================================================
+; MAIN HOUSE WALLS (200mm thick)
+; Inner house: 8200mm x 8200mm
+; Starting at 15000+2400 = 17400
+; ============================================================
+_-LAYER _S "FP-WALLS"
+
+; Outer wall
+_RECTANG 17400,3400 25600,11600
+
+; Inner wall (200mm wall thickness)
+_RECTANG 17600,3600 25400,11400
+
+; ============================================================
+; INTERIOR WALLS
+; ============================================================
+
+; Main corridor wall (horizontal, divides house roughly in half)
+_LINE 17600,7500 25400,7500
+_LINE 17600,7700 25400,7700
+
+; Bedroom 1 partition (left side, vertical)
+_LINE 21400,7700 21400,11400
+_LINE 21600,7700 21600,11400
+
+; Bedroom 2 / Bathroom partition
+_LINE 23500,7700 23500,11400
+_LINE 23700,7700 23700,11400
+
+; Bathroom partition (horizontal)
+_LINE 23700,9500 25400,9500
+_LINE 23700,9700 25400,9700
+
+; Kitchen/Living divider (partial wall)
+_LINE 21400,3600 21400,5500
+_LINE 21600,3600 21600,5500
+
+; ============================================================
+; DOORS (shown as arcs)
+; ============================================================
+
+; Front door (center of front wall)
+_LINE 21000,3400 21000,2400
+_ARC 21000,3400 21500,2900 22000,3400
+; Door opening in wall
+_LINE 21000,3400 22000,3400
+
+; Bedroom 1 door
+_LINE 20400,7500 20400,6700
+_ARC 20400,7500 20900,7000 21400,7500
+
+; Bedroom 2 door
+_LINE 22500,7500 22500,6700
+_ARC 22500,7500 23000,7000 23500,7500
+
+; Bathroom door
+_LINE 23700,10200 24500,10200
+_ARC 24500,10200 24500,10700 23700,10200
+
+; Back door
+_LINE 21000,11600 21000,12600
+_ARC 21000,11600 21500,12100 22000,11600
+
+; ============================================================
+; WINDOWS ON FLOOR PLAN (shown as breaks in wall)
+; ============================================================
+_-LAYER _S "WINDOWS"
+
+; Front windows
+_LINE 18200,3300 18200,3700
+_LINE 19400,3300 19400,3700
+_LINE 18200,3300 19400,3300
+_LINE 18200,3700 19400,3700
+
+_LINE 23000,3300 23000,3700
+_LINE 24600,3300 24600,3700
+_LINE 23000,3300 24600,3300
+_LINE 23000,3700 24600,3700
+
+; Right side windows
+_LINE 25500,4500 25700,4500
+_LINE 25500,6000 25700,6000
+_LINE 25500,4500 25500,6000
+_LINE 25700,4500 25700,6000
+
+_LINE 25500,8500 25700,8500
+_LINE 25500,10000 25700,10000
+_LINE 25500,8500 25500,10000
+_LINE 25700,8500 25700,10000
+
+; Left side windows
+_LINE 17300,4500 17500,4500
+_LINE 17300,6000 17500,6000
+_LINE 17300,4500 17300,6000
+_LINE 17500,4500 17500,6000
+
+_LINE 17300,8500 17500,8500
+_LINE 17300,10000 17500,10000
+_LINE 17300,8500 17300,10000
+_LINE 17500,8500 17500,10000
+
+; Rear windows
+_LINE 18500,11500 18500,11700
+_LINE 20000,11500 20000,11700
+_LINE 18500,11500 20000,11500
+_LINE 18500,11700 20000,11700
+
+_LINE 23000,11500 23000,11700
+_LINE 24600,11500 24600,11700
+_LINE 23000,11500 24600,11500
+_LINE 23000,11700 24600,11700
+
+; ============================================================
+; ROOM LABELS
+; ============================================================
+_-LAYER _S "ANNOTATIONS"
+
+_TEXT _J _MC 19500,5500 120 0
+LIVING / KITCHEN
+
+_TEXT _J _MC 23500,5500 120 0
+DINING
+
+_TEXT _J _MC 19300,9500 120 0
+BEDROOM 1
+
+_TEXT _J _MC 22500,9500 120 0
+BEDROOM 2
+
+_TEXT _J _MC 24500,10600 100 0
+BATH
+
+_TEXT _J _MC 24500,8500 100 0
+BEDROOM 3
+
+; ============================================================
+; FLOOR PLAN DIMENSIONS
+; ============================================================
+_-LAYER _S "DIMENSIONS"
+
+_TEXT _J _MC 21500,500 100 0
+13000 (OVERALL INCL. VERANDAH)
+
+_TEXT _J _MC 21500,2800 80 0
+8200 (MAIN HOUSE)
+
+_TEXT _J _MC 16000,7500 80 90
+8200
+
+_TEXT _J _MC 14500,7500 80 90
+13000
+
+; ============================================================
+; CYCLONE DESIGN NOTES TABLE
+; ============================================================
+_-LAYER _S "ANNOTATIONS"
+
+; Notes box
+_RECTANG -3000,-3500 13500,-1200
+
+_TEXT _J _ML -2800,-1500 120 0
+CYCLONE-RESISTANT DESIGN NOTES
+
+_TEXT _J _ML -2800,-1800 80 0
+1. ALL ROOF SHEETING: COLORBOND STEEL, CYCLONE-RATED, SCREW-FIXED (NO NAILS)
+
+_TEXT _J _ML -2800,-2000 80 0
+2. TIE-DOWN SYSTEM: CONTINUOUS LOAD PATH FROM ROOF TO FOOTINGS
+
+_TEXT _J _ML -2800,-2200 80 0
+3. WINDOW PROTECTION: CYCLONE SHUTTERS, MARINE-GRADE ALUMINIUM FRAMES
+
+_TEXT _J _ML -2800,-2400 80 0
+4. CLADDING: FIBRE CEMENT WEATHERBOARD, CORROSION-RESISTANT COLORBOND TRIM
+
+_TEXT _J _ML -2800,-2600 80 0
+5. PIERS: REINFORCED CONCRETE WITH CYCLONE-RATED TIE-DOWN BOLTS (M16 MIN)
+
+_TEXT _J _ML -2800,-2800 80 0
+6. ROOF PITCH: 25-30 DEGREES HIP ROOF (OPTIMAL FOR CYCLONE WIND RESISTANCE)
+
+_TEXT _J _ML -2800,-3000 80 0
+7. SOLAR PANELS: CYCLONE-SECURED MOUNTING SYSTEM WITH COASTAL-GRADE FIXINGS
+
+_TEXT _J _ML -2800,-3200 80 0
+8. DESIGN WIND SPEED: REGION C/D (AS/NZS 1170.2) - CONSULT LOCAL ENGINEER
+
+; ============================================================
+; FINAL ZOOM
+; ============================================================
+_ZOOM _E
+_ZOOM 0.9X
+
